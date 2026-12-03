@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Route Reconstruction Dashboard</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="css/app.css">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script type="importmap">
+{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+    "@mkkellogg/gaussian-splats-3d": "https://cdn.jsdelivr.net/npm/@mkkellogg/gaussian-splats-3d@0.4.7/build/gaussian-splats-3d.module.js"
+} }
+</script>
+</head>
+<body>
+<header id="top">
+  <div class="brand">Route reconstruction <span class="muted">· backbone comparison</span></div>
+  <label class="field">Sequence <select id="dataset"></select></label>
+  <div id="run-chips" class="chips" aria-label="Runs to compare"></div>
+  <div class="spacer"></div>
+  <details id="widget-menu" class="menu"><summary>Widgets</summary><div class="menu-pop" id="widget-list"></div></details>
+  <button id="theme" class="btn" title="Toggle light / dark">◐</button>
+</header>
+<section id="transport">
+  <button id="play" class="btn primary" aria-label="Play / pause">▶</button>
+  <input id="scrub" type="range" min="0" max="0" step="0.01" value="0" aria-label="Frame">
+  <span id="readout" class="mono">frame 0 / 0</span>
+  <label class="field">Speed
+    <select id="speed"><option>0.25</option><option>0.5</option><option selected>1</option><option>2</option><option>4</option></select>×
+  </label>
+</section>
+<main id="grid"></main>
+<div id="toast" role="status"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

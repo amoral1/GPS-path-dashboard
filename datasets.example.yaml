@@ -1,0 +1,14 @@
+# Copy to datasets.yaml (git-ignored) and point it at your own run folders.
+# Paths are relative to this file.  After editing:  python -m prep.prepare
+datasets:
+  - id: my_sequence
+    name: "My Mapillary sequence"
+    manifest: path/to/frame_manifest.csv     # needs: file, image_id, gps_e, gps_n (or lon_raw/lat_raw), captured_at_ms; optional gps_outlier
+    images: path/to/frames                   # folder holding the manifest `file` names
+    fps: 5
+    runs:
+      - id: backbone_a
+        label: "Backbone A (chunk 60 / overlap 30)"
+        dir: path/to/run_a                   # camera_poses.txt (N x 16, c2w OpenCV), intrinsic.txt (fx fy cx cy per frame)
+        splat: model.splat                   # optional; optional config_used.yaml (Model.chunk_size / overlap), gpu_usage.csv
+        # chunk_size: all                    # override for single-pass models

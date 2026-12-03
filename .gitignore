@@ -1,0 +1,20 @@
+# local environment / generated
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+# generated data (symlinks to your splats + frames, metrics JSON) - rebuild with: python -m prep.prepare
+/data/
+/demo_out/
+# your own dataset paths
+datasets.yaml
+# big binaries never belong in git
+*.splat
+*.ply
+*.npz
+*.f32
+# ...except the site copy, which the search widget loads
+!/docs/data/**/*.f32
+# notebook cell drafts, not part of the dashboard
+/tools/chunk_sweep_cells.py

@@ -1,0 +1,6 @@
+numpy
+scipy
+pandas
+pillow
+pyyaml
+gtsam   # optional: 2D pose-graph widget (series are skipped without it)
