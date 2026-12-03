@@ -1,10 +1,12 @@
 # Route reconstruction dashboard
 
-Compare 3D-reconstruction backbones (MapAnything, VGGT-Long, Pi-Long, …) on a Mapillary sequence.
-One playhead drives: the Mapillary frame ▸ each run's splat rendered from the **same camera pose** ▸ a route map ▸
-the trajectory metrics (ATE / RPE / scale / heading / chunk joins) ▸ a GTSAM 2D pose graph ▸ image–image search.
+Compare 3D-reconstruction backbones (MapAnything, VGGT-Long, Pi-Long, …) on a Mapillary sequence exhibiting GPS jumps and SFM interference
+.
+Left panel: Mapillary frame ▸ each run's splat rendered from the **same camera pose** ▸  route map ▸
+the trajectory metrics (ATE / RPE / scale / heading / chunk joins) ▸ a GTSAM 2D pose graph ▸ image–image search flagged photos.
 
-Read-only by design: it never modifies your run folders — everything it computes goes to `data/`, which is git-ignored.
+
+Read-only: everything it computes goes to `data/`, which is git-ignored.
 
 ## Quickstart
 ```bash
